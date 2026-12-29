@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#35231d" />
+    <meta
+      name="description"
+      content="Dashboard monitoring tren penjualan Kopi Tuku."
+    />
+    <title>Dashboard Penjualan — Kopi Tuku</title>
+    <link rel="stylesheet" href="CSS/style.css" />
+    <script src="JavaScript/main.JS" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi utama">
+        <a class="brand" href="#" aria-label="TUKU, halaman utama">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M11 15h17v9a8.5 8.5 0 0 1-17 0v-9Z" fill="currentColor" />
+              <path d="M28 18h2.5a4 4 0 0 1 0 8H28" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M15 10c0-2 2-2 2-4M21 10c0-2 2-2 2-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M9 33h22" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>TUKU</strong>
+            <span>KOPI · SALES DASHBOARD</span>
+          </span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="main-nav">
+          <a class="nav-item is-active" href="#dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◫</span>
+            <span>Ringkasan</span>
+          </a>
+          <a class="nav-item" href="#tren">
+            <span class="nav-icon nav-icon-chart" aria-hidden="true">↗</span>
+            <span>Tren penjualan</span>
+          </a>
+          <a class="nav-item" href="#transaksi">
+            <span class="nav-icon" aria-hidden="true">▤</span>
+            <span>Transaksi</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <div class="sidebar-foot-mark" aria-hidden="true">i</div>
+          <div>
+            <strong>Data simulasi</strong>
+            <span>Januari – Juni 2026</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content" id="dashboard">
+        <header class="topbar">
+          <div class="breadcrumbs">
+            <span>Workspace</span>
+            <span class="breadcrumb-divider">/</span>
+            <strong>Ringkasan</strong>
+          </div>
+          <div class="topbar-right">
+            <span class="live-indicator"><span></span> Data diperbarui</span>
+            <button class="button button-export" id="export-button" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 2.5v9m0 0 3.5-3.5M10 11.5 6.5 8M3.5 12.5v3h13v-3" />
+              </svg>
+              <span>Ekspor CSV</span>
+            </button>
+          </div>
+        </header>
+
+        <div class="page-content">
+          <section class="page-heading">
+            <div class="heading-copy">
+              <p class="eyebrow">LAPORAN PENJUALAN</p>
+              <h1>Halo, selamat pagi <span aria-hidden="true">☀</span></h1>
+              <p class="page-subtitle">Pantau performa setiap cangkir, setiap hari.</p>
+              <div class="report-date">
+                <span class="report-date-icon" aria-hidden="true">◷</span>
+                <span id="report-period">Memuat periode...</span>
+              </div>
+            </div>
+            <figure class="heading-photo">
+              <img
+                src="assets/kopi-tuku-hero.jpg"
+                alt="Tiga cangkir kopi latte disajikan bersama"
+                width="1200"
+                height="800"
+              />
+              <figcaption class="photo-caption">
+                <span>MOMEN TUKU</span>
+                <strong>Temukan hangatnya di setiap tegukan.</strong>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="filter-card" aria-label="Filter laporan">
+            <div class="filter-heading">
+              <span class="filter-heading-icon" aria-hidden="true">🎛️</span>
+              <span>Filter laporan</span>
+            </div>
+            <div class="filter-controls">
+              <label class="filter-field filter-date">
+                <span>Periode mulai</span>
+                <input id="start-date" type="date" aria-label="Tanggal mulai" />
+              </label>
+              <span class="date-range-separator" aria-hidden="true">—</span>
+              <label class="filter-field filter-date">
+                <span>Periode akhir</span>
+                <input id="end-date" type="date" aria-label="Tanggal akhir" />
+              </label>
+              <label class="filter-field">
+                <span>Cabang</span>
+                <select id="branch-filter" aria-label="Filter cabang">
+                  <option value="all">Semua cabang</option>
+                </select>
+              </label>
+              <label class="filter-field">
+                <span>Kategori</span>
+                <select id="category-filter" aria-label="Filter kategori">
+                  <option value="all">Semua kategori</option>
+                </select>
+              </label>
+            </div>
+            <p class="filter-error" id="filter-error" role="alert" hidden></p>
+          </section>
+
+          <section class="metric-grid" aria-label="Ringkasan metrik penjualan">
+            <article class="metric-card metric-revenue">
+              <div class="metric-topline">
+                <span class="metric-label">Total pendapatan</span>
+                <span class="metric-icon revenue-icon" aria-hidden="true">🪙</span>
+              </div>
+              <strong class="metric-value" id="revenue-value">—</strong>
+              <span class="metric-note"><span class="note-dot"></span> Dari transaksi terpilih</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-label">Produk terjual</span>
+                <span class="metric-icon cups-icon" aria-hidden="true">☕</span>
+              </div>
+              <strong class="metric-value" id="units-value">—</strong>
+              <span class="metric-note"><span class="note-dot"></span> Semua produk</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-label">Total transaksi</span>
+                <span class="metric-icon orders-icon" aria-hidden="true">🧾</span>
+              </div>
+              <strong class="metric-value" id="transactions-value">—</strong>
+              <span class="metric-note"><span class="note-dot"></span> Catatan penjualan</span>
+            </article>
+            <article class="metric-card">
+              <div class="metric-topline">
+                <span class="metric-label">Rata-rata transaksi</span>
+                <span class="metric-icon average-icon" aria-hidden="true">🧮</span>
+              </div>
+              <strong class="metric-value" id="average-value">—</strong>
+              <span class="metric-note"><span class="note-dot"></span> Pendapatan per transaksi</span>
+            </article>
+          </section>
+
+          <section class="panel trend-panel" id="tren">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title-line">
+                  <h2><span class="section-emoji" aria-hidden="true">📈</span>Tren penjualan</h2>
+                  <span class="section-badge">LAPORAN</span>
+                </div>
+                <p class="panel-subtitle" id="trend-description">Pergerakan penjualan dari waktu ke waktu</p>
+              </div>
+              <div class="chart-toggle" role="group" aria-label="Metrik tren">
+                <button class="toggle-button is-selected" type="button" data-metric="revenue" aria-pressed="true">Pendapatan</button>
+                <button class="toggle-button" type="button" data-metric="units" aria-pressed="false">Produk terjual</button>
+              </div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-dot"></span>
+              <span id="trend-legend">Pendapatan</span>
+            </div>
+            <div class="trend-chart" id="trend-chart" role="img" aria-label="Grafik tren penjualan"></div>
+          </section>
+
+          <section class="insights-grid" aria-label="Rincian penjualan">
+            <article class="panel products-panel">
+              <div class="panel-header compact-header">
+                <div>
+                  <h2><span class="section-emoji" aria-hidden="true">🏆</span>Produk terlaris</h2>
+                  <p class="panel-subtitle">Berdasarkan jumlah produk terjual</p>
+                </div>
+              </div>
+              <div class="product-list" id="product-list"></div>
+            </article>
+
+            <article class="panel branch-panel">
+              <div class="panel-header compact-header">
+                <div>
+                  <h2><span class="section-emoji" aria-hidden="true">🏬</span>Performa cabang</h2>
+                  <p class="panel-subtitle">Kontribusi terhadap pendapatan</p>
+                </div>
+              </div>
+              <div class="branch-chart-wrap">
+                <div class="donut-chart" id="branch-chart" role="img" aria-label="Kontribusi pendapatan tiap cabang">
+                  <div class="donut-hole">
+                    <span>Total</span>
+                    <strong id="branch-total">—</strong>
+                  </div>
+                </div>
+                <div class="branch-legend" id="branch-legend"></div>
+              </div>
+            </article>
+          </section>
+
+          <section class="panel catalog-panel" aria-labelledby="catalog-heading">
+            <div class="panel-header compact-header">
+              <div>
+                <h2 id="catalog-heading"><span class="section-emoji" aria-hidden="true">🫘</span>Informasi produk</h2>
+                <p class="panel-subtitle">Harga satuan dan performa pada filter terpilih</p>
+              </div>
+              <span class="table-count" id="catalog-count">0 produk</span>
+            </div>
+            <div class="table-scroll catalog-table-scroll">
+              <table class="catalog-table">
+                <thead>
+                  <tr>
+                    <th scope="col">NAMA PRODUK</th>
+                    <th scope="col">KATEGORI</th>
+                    <th scope="col" class="align-right">HARGA SATUAN</th>
+                    <th scope="col" class="align-right">TERJUAL</th>
+                    <th scope="col" class="align-right">PENDAPATAN</th>
+                  </tr>
+                </thead>
+                <tbody id="catalog-rows"></tbody>
+              </table>
+              <p class="empty-state" id="catalog-empty-state" hidden>Belum ada data produk.</p>
+            </div>
+          </section>
+
+          <section class="lower-grid">
+            <article class="panel transactions-panel" id="transaksi">
+              <div class="panel-header compact-header">
+                <div>
+                  <h2><span class="section-emoji" aria-hidden="true">🧾</span>Transaksi terbaru</h2>
+                  <p class="panel-subtitle">Catatan penjualan terakhir pada periode ini</p>
+                </div>
+                <span class="table-count" id="table-count">0 transaksi</span>
+              </div>
+              <div class="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">TANGGAL</th>
+                      <th scope="col">PRODUK</th>
+                      <th scope="col">CABANG</th>
+                      <th scope="col">PEMBAYARAN</th>
+                      <th scope="col" class="align-right">PENDAPATAN</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transaction-rows"></tbody>
+                </table>
+                <p class="empty-state" id="empty-state" hidden>Tidak ada transaksi untuk filter ini.</p>
+              </div>
+            </article>
+
+            <article class="panel payment-panel">
+              <div class="panel-header compact-header">
+                <div>
+                  <h2><span class="section-emoji" aria-hidden="true">💳</span>Metode pembayaran</h2>
+                  <p class="panel-subtitle">Pilihan pelanggan</p>
+                </div>
+              </div>
+              <div class="payment-list" id="payment-list"></div>
+            </article>
+          </section>
+
+          <footer class="page-footer">
+            <span><span class="footer-mark">T</span> Dibuat dengan sepenuh hati, ditemani kopi.</span>
+            <span>Data simulasi · 2026</span>
+          </footer>
+
+          <div class="error-banner" id="data-error" role="alert" hidden>
+            <strong>Data penjualan belum dapat dimuat.</strong>
+            <span id="data-error-message"></span>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
