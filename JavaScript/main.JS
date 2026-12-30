@@ -5,7 +5,7 @@ const BRANCH_COLORS = ["#70412e", "#c28a57", "#a77b5a"];
 const numberFormatter = new Intl.NumberFormat("id-ID");
 const currencyFormatter = new Intl.NumberFormat("id-ID", {
   style: "currency",
-  currency: "IDR",
+  currency: "USD",
   maximumFractionDigits: 0,
 });
 const fullDateFormatter = new Intl.DateTimeFormat("id-ID", {
